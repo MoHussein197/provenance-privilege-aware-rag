@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+chroma_db/
+*.sqlite3
+data/approved/*
+data/quarantine/*
+data/pending/*
+!data/*/.gitkeep

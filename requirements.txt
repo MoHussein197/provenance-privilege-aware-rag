@@ -1,0 +1,11 @@
+streamlit>=1.30
+chromadb>=0.5
+pypdf>=4.0
+python-docx>=1.0
+numpy>=1.26
+scikit-learn>=1.4
+pandas>=2.0
+pytest>=8.0
+# Optional (better embeddings / PII detection); the system falls back gracefully without them:
+# sentence-transformers>=3.0
+# presidio-analyzer>=2.2
