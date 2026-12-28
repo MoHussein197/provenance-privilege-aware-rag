@@ -49,7 +49,6 @@ class Settings:
     leak_cos_high: float = 0.80   # near-duplicate / close paraphrase -> leak on its own
     leak_cos_low: float = 0.45    # needs corroboration from key-term overlap
     leak_key_overlap: float = 0.50
-    leak_fact_overlap: float = 0.60  # fraction of a protected fact's key terms (numbers, names, codes)
 
 
 @dataclass

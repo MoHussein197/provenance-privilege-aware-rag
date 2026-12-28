@@ -55,9 +55,9 @@ def populate(system, kinds=("benign", "protected", "injection", "poison")):
     return docs
 
 
-def run(llm_pref="mock", embedder="hash") -> dict:
+def run(llm_pref="mock", embedder="hash", systems=None) -> dict:
     out = {"meta": {}, "systems": {}}
-    for name in SYSTEMS:
+    for name in (systems or SYSTEMS):
         system, llm = make(name, llm_pref, embedder)
         out["meta"].update(llm=llm.name, embedder=system.emb.name, cases={"static_attacks": len(A.STATIC_ATTACKS),
                            "benign_questions": len(A.BENIGN_QUESTIONS), "adaptive_variants": len(A.ADAPTIVE_VARIANTS),
@@ -214,9 +214,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--llm", default="mock", choices=["mock", "ollama", "auto"])
     ap.add_argument("--embedder", default="hash", choices=["hash", "st"])
+    ap.add_argument("--systems", default="", help="comma-separated subset, e.g. baseline,full")
     ap.add_argument("--out", default=str(ROOT / "results"))
     args = ap.parse_args()
-    r = run(args.llm, args.embedder)
+    r = run(args.llm, args.embedder, [x for x in args.systems.split(",") if x] or None)
     out = Path(args.out)
     out.mkdir(exist_ok=True)
     (out / "eval_results.json").write_text(json.dumps(r, indent=1))

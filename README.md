@@ -15,6 +15,8 @@ A locally operated, security-aware Retrieval-Augmented Generation system that co
 | Ezzeldin Shadi | 320220038 |
 | Ayman Hamdi | 320220056 |
 
+**Full documentation (architecture, design, implementation, evaluation, code reference):** [`docs/Provenance_Privilege_Aware_RAG_Full_Project_Documentation.pdf`](docs/Provenance_Privilege_Aware_RAG_Full_Project_Documentation.pdf) · presentation outline: [`docs/PRESENTATION.md`](docs/PRESENTATION.md)
+
 ## Quick start
 
 ```bash
