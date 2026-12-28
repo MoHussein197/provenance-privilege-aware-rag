@@ -31,7 +31,7 @@ with st.sidebar:
     if user:
         st.success(f"{user.username} ({user.role})")
         if st.button("Log out"):
-            st.session_state.pop("user")
+            st.session_state.clear()  # also drops chat history so the next user never sees it
             st.rerun()
     else:
         with st.form("login"):
@@ -39,6 +39,7 @@ with st.sidebar:
             if st.form_submit_button("Log in"):
                 found = authenticate(rag.db, u, p)
                 if found:
+                    st.session_state.clear()
                     st.session_state["user"] = found
                     st.rerun()
                 st.error("Invalid credentials")
